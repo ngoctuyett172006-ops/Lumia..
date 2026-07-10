@@ -1,0 +1,1645 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumia – Trang Sức Cao Cấp</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="styles/style.css" />
+  <script>if(localStorage.getItem('lumia_user'))document.documentElement.classList.add('user-logged-in');</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     PHẦN 1: HEADER – BANNER & MENU
+═══════════════════════════════════════════════ -->
+<header class="site-header" id="top">
+
+  <div class="topbar">
+    <span><i class="fa fa-phone"></i> Hotline: 0827 339 795</span>
+    <span><i class="fa fa-envelope"></i> Lumia@jewelry.vn</span>
+    <span><i class="fa fa-map-marker-alt"></i> 123 Đồng Khởi, Q.1, TP.HCM</span>
+  </div>
+
+  <div class="header-main">
+    
+    <a href="#top" class="logo-link">
+      <img src="images/logowebtrangsuc.png" alt="Lumia Logo" class="logo-img" />
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="gioithieu.html">Giới Thiệu</a></li>
+        <li class="dropdown">
+          <a href="bst.html">Bộ Sưu Tập <i class="fa fa-chevron-down fa-xs"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#" class="nav-cat-link" data-cat="nhan"><i class="fa fa-gem"></i> Nhẫn Kim Cương</a></li>
+            <li><a href="#" class="nav-cat-link" data-cat="vong"><i class="fa fa-circle-notch"></i> Vòng & Lắc Tay</a></li>
+            <li><a href="#" class="nav-cat-link" data-cat="day-chuyen"><i class="fa fa-link"></i> Dây Chuyền</a></li>
+            <li><a href="#" class="nav-cat-link" data-cat="bong-tai"><i class="fa fa-certificate"></i> Bông Tai</a></li>
+          </ul>
+        </li>
+        <li><a href="sanpham.html">Tất Cả Sản Phẩm</a></li>
+        <li><a href="dathang.html">Đặt Hàng</a></li>
+        <li><a href="lienhe.html">Liên Hệ</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      <a href="#" title="Tìm kiếm" id="headerSearchIcon"><i class="fa fa-search"></i></a>
+      <a href="#" title="Yêu thích" id="wishlistToggleBtn"><i class="fa fa-heart"></i><span class="badge" id="wishlistBadge" style="display:none;">0</span></a>
+      <a href="#" title="Giỏ hàng" id="cartToggleBtn"><i class="fa fa-shopping-bag"></i><span class="badge" id="cartBadge">0</span></a>
+      <a href="dangky.html" class="btn-register-header" id="headerUserBtn" title="Đăng Ký Tài Khoản">
+        <i class="fa fa-user-plus"></i><span>Đăng Ký</span>
+      </a>
+      <script>
+        (function() {
+          try {
+            var btn = document.getElementById("headerUserBtn");
+            if (btn) {
+              var u = JSON.parse(localStorage.getItem("lumia_user"));
+              if (u) {
+                btn.href = "taikhoan.html";
+                btn.title = "Tài Khoản Của Tôi";
+                var icon = btn.querySelector("i");
+                if (icon) icon.className = "fa fa-user";
+                var text = btn.querySelector("span");
+                if (text) {
+                  var parts = u.fullname.trim().split(" ");
+                  text.textContent = parts[parts.length - 1] || "Tài Khoản";
+                }
+              }
+              btn.classList.add("ready");
+            }
+          } catch(e){}
+        })();
+      </script>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════
+     CHECKOUT PAGE — Trang Đặt Hàng
+══════════════════════════════════════════════════ -->
+<style>
+/* ── Checkout Layout ── */
+.checkout-page {
+  background: var(--cream, #faf8f4);
+  min-height: 80vh;
+  padding: 60px 0 80px;
+}
+
+.checkout-hero {
+  background: linear-gradient(135deg, rgba(107, 83, 49, 0.85), rgba(154, 122, 71, 0.75)),
+              url("https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1400&q=80") center/cover no-repeat;
+  text-align: center;
+  padding: 65px 20px 55px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.checkout-hero .section-eyebrow {
+  color: var(--gold, #c8a96e);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+  position: relative;
+}
+.checkout-hero h1 {
+  font-family: var(--ff-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: 0.05em;
+  position: relative;
+  margin: 0 0 8px;
+}
+.checkout-hero p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  position: relative;
+}
+
+/* Breadcrumb */
+.checkout-breadcrumb {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 36px auto 48px;
+  max-width: 500px;
+  padding: 0 20px;
+}
+.crumb-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+.crumb-step::after {
+  content: '';
+  position: absolute;
+  top: 16px; right: -50%;
+  width: 100%; height: 1px;
+  background: var(--border, #e0d5c5);
+  z-index: 0;
+}
+.crumb-step:last-child::after { display: none; }
+.crumb-num {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border, #e0d5c5);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; font-weight: 600;
+  background: var(--cream, #faf8f4);
+  color: var(--text-light, #999);
+  position: relative; z-index: 1;
+  transition: all 0.3s ease;
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+}
+.crumb-step.active .crumb-num {
+  background: linear-gradient(135deg, var(--gold-dark, #b8956a), var(--gold, #c8a96e));
+  color: #fff;
+  border-color: var(--gold, #c8a96e);
+  box-shadow: 0 4px 16px rgba(200,169,110,0.35);
+}
+.crumb-step.done .crumb-num {
+  background: #2c1f0a;
+  color: var(--gold, #c8a96e);
+  border-color: var(--gold-dark, #b8956a);
+}
+.crumb-label {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light, #999);
+  margin-top: 6px;
+}
+.crumb-step.active .crumb-label { color: var(--gold-dark, #b8956a); }
+
+/* Main 2-column grid */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .checkout-grid { grid-template-columns: 1fr; }
+}
+
+/* Panels */
+.checkout-panel {
+  background: #fff;
+  border: 1px solid var(--border, #e8dfd0);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border, #e8dfd0);
+  background: #fdfaf6;
+}
+.panel-head-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, rgba(200,169,110,0.15), rgba(200,169,110,0.05));
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold-dark, #b8956a);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.panel-head h3 {
+  font-family: var(--ff-serif, 'Cormorant Garamond', serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  margin: 0;
+  color: var(--dark, #1a1409);
+}
+.panel-body { padding: 20px; }
+
+/* Cart items in checkout */
+.co-cart-items { display: flex; flex-direction: column; gap: 20px; }
+
+.co-cart-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-light, #999);
+}
+.co-cart-empty i { font-size: 2.5rem; margin-bottom: 12px; color: #ddd; display: block; }
+.co-cart-empty p { font-size: 0.9rem; margin-bottom: 20px; }
+
+.co-item {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border, #f0e8dc);
+}
+.co-item:last-child { border-bottom: none; padding-bottom: 0; }
+.co-item-img {
+  width: 80px; height: 80px; flex-shrink: 0;
+  border-radius: 3px; overflow: hidden;
+  background: #f5f0e8;
+  border: 1px solid var(--border, #e8dfd0);
+}
+.co-item-img img { width: 100%; height: 100%; object-fit: cover; }
+.co-item-img .co-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  color: #c8a96e; font-size: 1.8rem;
+}
+.co-item-info { flex: 1; min-width: 0; }
+.co-item-name {
+  font-family: var(--ff-serif, 'Cormorant Garamond', serif);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--dark, #1a1409);
+  margin: 0 0 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.co-item-qty {
+  font-size: 0.75rem;
+  color: var(--text-light, #999);
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.co-item-price {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold-dark, #b8956a);
+  letter-spacing: 0.03em;
+}
+
+/* Info form in checkout */
+.co-form { display: flex; flex-direction: column; gap: 0; }
+.co-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.co-form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; }
+.co-form-group.full { grid-column: 1 / -1; }
+.co-form-group label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light, #999);
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+}
+.co-form-group label .req { color: var(--gold-dark, #b8956a); }
+.co-input {
+  border: 1px solid var(--border, #e8dfd0);
+  background: #fdfaf6;
+  padding: 11px 14px;
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+  font-size: 0.87rem;
+  color: var(--dark, #1a1409);
+  border-radius: 2px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+.co-input:focus {
+  outline: none;
+  border-color: var(--gold, #c8a96e);
+  box-shadow: 0 0 0 3px rgba(200,169,110,0.12);
+}
+.co-input::placeholder { color: #bbb; }
+select.co-input { cursor: pointer; }
+textarea.co-input { resize: vertical; min-height: 90px; }
+
+/* Delivery options */
+.co-delivery-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.co-delivery-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border, #e8dfd0);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+}
+.co-delivery-opt:hover { border-color: var(--gold, #c8a96e); background: #fdfaf6; }
+.co-delivery-opt.selected {
+  border-color: var(--gold, #c8a96e);
+  background: linear-gradient(135deg, rgba(200,169,110,0.06), rgba(200,169,110,0.02));
+}
+.co-delivery-opt input[type="radio"] { display: none; }
+.co-delivery-radio {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border, #ddd);
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.co-delivery-opt.selected .co-delivery-radio {
+  border-color: var(--gold, #c8a96e);
+  background: var(--gold, #c8a96e);
+  box-shadow: 0 0 0 3px rgba(200,169,110,0.15);
+}
+.co-delivery-opt.selected .co-delivery-radio::after {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+.co-delivery-text strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dark, #1a1409);
+  margin-bottom: 2px;
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+}
+.co-delivery-text span {
+  font-size: 0.75rem;
+  color: var(--text-light, #999);
+}
+.co-delivery-tag {
+  margin-left: auto;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(200,169,110,0.12);
+  color: var(--gold-dark, #b8956a);
+  white-space: nowrap;
+  align-self: center;
+}
+
+/* Payment options */
+.co-payment-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.co-pay-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border: 1.5px solid var(--border, #e8dfd0);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+}
+.co-pay-opt:hover { border-color: var(--gold, #c8a96e); background: #fdfaf6; }
+.co-pay-opt.selected {
+  border-color: var(--gold, #c8a96e);
+  background: linear-gradient(135deg, rgba(200,169,110,0.08), rgba(200,169,110,0.02));
+}
+.co-pay-opt input[type="radio"] { display: none; }
+.co-pay-icon { font-size: 1.5rem; color: var(--gold, #c8a96e); }
+.co-pay-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--dark, #1a1409);
+  font-weight: 600;
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+}
+.co-pay-desc { font-size: 0.68rem; color: var(--text-light, #999); }
+
+/* Services extra */
+.co-services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.co-service-chk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #e8dfd0);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--dark, #1a1409);
+  transition: all 0.2s;
+}
+.co-service-chk:hover { border-color: var(--gold, #c8a96e); background: #fdfaf6; }
+.co-service-chk input { display: none; }
+.co-check-box {
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--border, #ddd);
+  border-radius: 2px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  font-size: 0.6rem; color: transparent;
+}
+.co-service-chk.checked .co-check-box {
+  background: var(--gold, #c8a96e);
+  border-color: var(--gold, #c8a96e);
+  color: #fff;
+}
+
+/* Order summary panel */
+.co-summary { position: sticky; top: 20px; }
+
+.co-summary-items {
+  display: flex; flex-direction: column; gap: 14px;
+  margin-bottom: 24px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.co-summary-items::-webkit-scrollbar { width: 4px; }
+.co-summary-items::-webkit-scrollbar-track { background: transparent; }
+.co-summary-items::-webkit-scrollbar-thumb { background: var(--border, #ddd); border-radius: 2px; }
+
+.co-sum-item {
+  display: flex; align-items: center; gap: 12px;
+}
+.co-sum-img {
+  width: 48px; height: 48px; border-radius: 2px; overflow: hidden;
+  background: #f5f0e8; border: 1px solid var(--border, #e8dfd0); flex-shrink: 0;
+}
+.co-sum-img img { width: 100%; height: 100%; object-fit: cover; }
+.co-sum-img .placeholder-icon { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #c8a96e; font-size: 1.2rem; }
+.co-sum-name {
+  flex: 1; font-size: 0.82rem;
+  color: var(--dark, #1a1409);
+  font-family: var(--ff-serif, 'Cormorant Garamond', serif);
+  line-height: 1.3;
+}
+.co-sum-qty {
+  font-size: 0.7rem;
+  color: var(--text-light, #999);
+  display: block;
+}
+.co-sum-price {
+  font-size: 0.82rem; font-weight: 600;
+  color: var(--gold-dark, #b8956a);
+  white-space: nowrap;
+}
+
+.co-coupon {
+  display: flex; gap: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border, #e8dfd0);
+}
+.co-coupon input {
+  flex: 1; border: 1px solid var(--border, #e8dfd0);
+  padding: 9px 12px;
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+  font-size: 0.8rem;
+  border-radius: 2px; background: #fdfaf6;
+  color: var(--dark, #1a1409);
+}
+.co-coupon input:focus { outline: none; border-color: var(--gold, #c8a96e); }
+.co-coupon button {
+  padding: 9px 16px;
+  background: transparent;
+  border: 1px solid var(--gold-dark, #b8956a);
+  color: var(--gold-dark, #b8956a);
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.co-coupon button:hover { background: var(--gold-dark, #b8956a); color: #fff; }
+
+.co-price-breakdown { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.co-price-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.82rem; color: var(--text-light, #888);
+}
+.co-price-row.total {
+  padding-top: 14px;
+  border-top: 1px solid var(--border, #e8dfd0);
+  font-size: 1rem;
+  color: var(--dark, #1a1409);
+  font-weight: 700;
+}
+.co-price-row.total .co-total-amt {
+  font-family: var(--ff-serif, 'Cormorant Garamond', serif);
+  font-size: 1.3rem;
+  color: var(--gold-dark, #b8956a);
+}
+.co-free { color: #5a9a6a !important; font-weight: 600; }
+.co-discount { color: #b85a5a !important; }
+
+/* Submit button */
+.co-submit {
+  width: 100%;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, var(--gold-dark, #b8956a) 0%, var(--gold, #c8a96e) 50%, var(--gold-dark, #b8956a) 100%);
+  background-size: 200% 100%;
+  border: none;
+  color: var(--dark, #1a1409);
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.35s ease;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.co-submit:hover {
+  background-position: right center;
+  box-shadow: 0 8px 28px rgba(200,169,110,0.45);
+  transform: translateY(-1px);
+}
+.co-submit:active { transform: translateY(0); }
+.co-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.co-guarantee {
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--text-light, #999);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+.co-guarantee i { color: #5a9a6a; }
+
+/* Section label inside panel */
+.co-section-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-light, #999);
+  margin: 0 0 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.co-section-label::after {
+  content: ''; flex: 1;
+  height: 1px; background: var(--border, #e8dfd0);
+}
+
+/* Steps inside panel body */
+.panel-body + .panel-body { border-top: 1px solid var(--border, #f0e8dc); }
+
+/* Empty cart CTA */
+.btn-go-shop {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px;
+  background: transparent;
+  border: 1px solid var(--gold-dark, #b8956a);
+  color: var(--gold-dark, #b8956a);
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.btn-go-shop:hover { background: var(--gold-dark, #b8956a); color: #fff; }
+
+/* Order success modal */
+.co-success-modal {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(20,14,5,0.8);
+  z-index: 9999;
+  align-items: center; justify-content: center;
+}
+.co-success-modal.active { display: flex; }
+.co-success-box {
+  background: var(--cream, #faf8f4);
+  border: 1px solid var(--border, #e8dfd0);
+  border-radius: 4px;
+  padding: 52px 48px;
+  text-align: center;
+  max-width: 440px;
+  width: 90%;
+  animation: scaleIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes scaleIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.co-success-gem {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, rgba(200,169,110,0.15), rgba(200,169,110,0.05));
+  border: 2px solid rgba(200,169,110,0.4);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  color: var(--gold, #c8a96e);
+  font-size: 1.8rem;
+}
+.co-success-box h3 {
+  font-family: var(--ff-serif, 'Cormorant Garamond', serif);
+  font-size: 1.7rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--dark, #1a1409);
+  margin: 0 0 12px;
+}
+.co-success-box p {
+  font-size: 0.84rem;
+  color: var(--text-light, #888);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.co-success-order-id {
+  display: inline-block;
+  background: rgba(200,169,110,0.1);
+  border: 1px dashed rgba(200,169,110,0.4);
+  padding: 8px 20px;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: var(--gold-dark, #b8956a);
+  margin-bottom: 28px;
+  font-family: monospace;
+}
+</style>
+
+<!-- Hero -->
+<div class="checkout-hero">
+  <span class="section-eyebrow">Thanh Toán An Toàn</span>
+  <h1>Xác Nhận Đặt Hàng</h1>
+  <p>Hoàn tất đơn hàng của bạn trong vài bước đơn giản</p>
+</div>
+
+<section class="checkout-page">
+  <div style="max-width:1100px;margin:0 auto;padding:0 24px;">
+
+    <!-- Breadcrumb Steps -->
+    <div class="checkout-breadcrumb">
+      <div class="crumb-step done">
+        <div class="crumb-num"><i class="fa fa-shopping-bag"></i></div>
+        <span class="crumb-label">Giỏ Hàng</span>
+      </div>
+      <div class="crumb-step active">
+        <div class="crumb-num">2</div>
+        <span class="crumb-label">Thông Tin</span>
+      </div>
+      <div class="crumb-step">
+        <div class="crumb-num">3</div>
+        <span class="crumb-label">Xác Nhận</span>
+      </div>
+    </div>
+
+    <!-- Bootstrap Grid Row -->
+    <div class="row g-4 justify-content-center checkout-main-row">
+
+      <!-- LEFT COLUMN (Bootstrap col-lg-7 col-12) -->
+      <div class="col-lg-7 col-12 d-flex flex-column gap-4">
+
+        <!-- Thông tin giao hàng -->
+        <div class="checkout-panel">
+          <div class="panel-head">
+            <div class="panel-head-icon"><i class="fa fa-user"></i></div>
+            <h3>Thông Tin Người Nhận</h3>
+          </div>
+          <div class="panel-body">
+            <!-- Bootstrap Form Grid -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-6 col-12">
+                <label class="form-label text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.12em; color: var(--text-light);">Họ và Tên <span class="req" style="color: var(--gold-dark);">*</span></label>
+                <input class="form-control co-input" id="co-name" type="text" placeholder="Nguyễn Thị Lan" required />
+              </div>
+              <div class="col-md-6 col-12">
+                <label class="form-label text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.12em; color: var(--text-light);">Số Điện Thoại <span class="req" style="color: var(--gold-dark);">*</span></label>
+                <input class="form-control co-input" id="co-phone" type="tel" placeholder="0827 339 795" required />
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6 col-12">
+                <label class="form-label text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.12em; color: var(--text-light);">Email <span class="req" style="color: var(--gold-dark);">*</span></label>
+                <input class="form-control co-input" id="co-email" type="email" placeholder="example@email.com" required />
+              </div>
+              <div class="col-md-6 col-12">
+                <label class="form-label text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.12em; color: var(--text-light);">Tỉnh / Thành Phố</label>
+                <select class="form-select co-input" id="co-city">
+                  <option value="">-- Chọn thành phố --</option>
+                  <option value="hcm" selected>TP. Hồ Chí Minh</option>
+                  <option value="hn">Hà Nội</option>
+                  <option value="dn">Đà Nẵng</option>
+                  <option value="ct">Cần Thơ</option>
+                  <option value="other">Tỉnh / Thành Khác</option>
+                </select>
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-12">
+                <label class="form-label text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.12em; color: var(--text-light);">Địa Chỉ Giao Hàng <span class="req" style="color: var(--gold-dark);">*</span></label>
+                <input class="form-control co-input" id="co-address" type="text" placeholder="Số nhà, tên đường, phường/xã, quận/huyện..." required />
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label text-uppercase fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.12em; color: var(--text-light);">Ghi Chú Đặc Biệt</label>
+                <textarea class="form-control co-input" id="co-note" placeholder="Giao hàng giờ hành chính, gọi trước khi giao, dịp kỷ niệm 10 năm..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vận chuyển & Thanh toán -->
+        <div class="checkout-panel">
+          <div class="panel-head">
+            <div class="panel-head-icon"><i class="fa fa-credit-card"></i></div>
+            <h3>Phương Thức Vận Chuyển & Thanh Toán</h3>
+          </div>
+          <div class="panel-body">
+            <div class="row g-4">
+              <!-- Cột trái: Vận chuyển -->
+              <div class="col-md-6 col-12">
+                <h4 style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-light);margin-bottom:12px;border-bottom:1px dashed var(--border);padding-bottom:6px;"><i class="fa fa-truck" style="margin-right:4px;"></i> Vận Chuyển</h4>
+                <div class="co-delivery-opts">
+                  <label class="co-delivery-opt selected" id="del-standard">
+                    <input type="radio" name="delivery" value="standard" checked />
+                    <div class="co-delivery-radio"></div>
+                    <div class="co-delivery-text">
+                      <strong>Giao Tiêu Chuẩn</strong>
+                      <span>2–3 ngày · Toàn quốc</span>
+                    </div>
+                    <span class="co-delivery-tag">Freeship</span>
+                  </label>
+                  <label class="co-delivery-opt" id="del-express">
+                    <input type="radio" name="delivery" value="express" />
+                    <div class="co-delivery-radio"></div>
+                    <div class="co-delivery-text">
+                      <strong>Giao Hỏa Tốc</strong>
+                      <span>Trong ngày · Nội thành</span>
+                    </div>
+                    <span class="co-delivery-tag">+50k</span>
+                  </label>
+                  <label class="co-delivery-opt" id="del-pickup">
+                    <input type="radio" name="delivery" value="pickup" />
+                    <div class="co-delivery-radio"></div>
+                    <div class="co-delivery-text">
+                      <strong>Nhận Tại Store</strong>
+                      <span>123 Đồng Khởi, Q.1</span>
+                    </div>
+                    <span class="co-delivery-tag">Free</span>
+                  </label>
+                </div>
+              </div>
+              
+              <!-- Cột phải: Thanh toán -->
+              <div class="col-md-6 col-12">
+                <h4 style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-light);margin-bottom:12px;border-bottom:1px dashed var(--border);padding-bottom:6px;"><i class="fa fa-credit-card" style="margin-right:4px;"></i> Thanh Toán</h4>
+                <div class="co-payment-opts">
+                  <label class="co-pay-opt selected" id="pay-cod">
+                    <input type="radio" name="payment" value="cod" checked />
+                    <i class="fa fa-money-bill-wave co-pay-icon" style="font-size:1.2rem;"></i>
+                    <span class="co-pay-label" style="font-size:0.7rem;">Tiền Mặt</span>
+                    <span class="co-pay-desc" style="font-size:0.6rem;">Khi nhận hàng</span>
+                  </label>
+                  <label class="co-pay-opt" id="pay-transfer">
+                    <input type="radio" name="payment" value="transfer" />
+                    <i class="fa fa-university co-pay-icon" style="font-size:1.2rem;"></i>
+                    <span class="co-pay-label" style="font-size:0.7rem;">Chuyển Khoản</span>
+                    <span class="co-pay-desc" style="font-size:0.6rem;">Ngân hàng</span>
+                  </label>
+                  <label class="co-pay-opt" id="pay-momo">
+                    <input type="radio" name="payment" value="momo" />
+                    <i class="fa fa-mobile-alt co-pay-icon" style="font-size:1.2rem;"></i>
+                    <span class="co-pay-label" style="font-size:0.7rem;">Ví MoMo</span>
+                    <span class="co-pay-desc" style="font-size:0.6rem;">Ví điện tử</span>
+                  </label>
+                  <label class="co-pay-opt" id="pay-card">
+                    <input type="radio" name="payment" value="card" />
+                    <i class="fa fa-credit-card co-pay-icon" style="font-size:1.2rem;"></i>
+                    <span class="co-pay-label" style="font-size:0.7rem;">Thẻ Tín Dụng</span>
+                    <span class="co-pay-desc" style="font-size:0.6rem;">Visa/Master</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dịch vụ bổ sung -->
+        <div class="checkout-panel">
+          <div class="panel-head">
+            <div class="panel-head-icon"><i class="fa fa-gift"></i></div>
+            <h3>Dịch Vụ Bổ Sung</h3>
+          </div>
+          <div class="panel-body">
+            <div class="co-services">
+              <label class="co-service-chk" data-price="0">
+                <input type="checkbox" value="khac-ten" />
+                <span class="co-check-box"><i class="fa fa-check"></i></span>
+                <span>Khắc tên / Chữ ký <em style="color:#b8956a;font-style:normal;font-size:0.7em;display:block;">Miễn phí</em></span>
+              </label>
+              <label class="co-service-chk" data-price="0">
+                <input type="checkbox" value="hop-qua" />
+                <span class="co-check-box"><i class="fa fa-check"></i></span>
+                <span>Hộp quà cao cấp <em style="color:#b8956a;font-style:normal;font-size:0.7em;display:block;">Miễn phí</em></span>
+              </label>
+              <label class="co-service-chk" data-price="50000">
+                <input type="checkbox" value="thiep" />
+                <span class="co-check-box"><i class="fa fa-check"></i></span>
+                <span>Thiệp chúc mừng <em style="color:#b8956a;font-style:normal;font-size:0.7em;display:block;">+50.000₫</em></span>
+              </label>
+              <label class="co-service-chk" data-price="200000">
+                <input type="checkbox" value="bao-hiem" />
+                <span class="co-check-box"><i class="fa fa-check"></i></span>
+                <span>Bảo hiểm trang sức <em style="color:#b8956a;font-style:normal;font-size:0.7em;display:block;">+200.000₫</em></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end LEFT -->
+
+      <!-- RIGHT: Summary (Bootstrap col-lg-5 col-md-8 col-12) -->
+      <div class="col-lg-5 col-md-8 col-12 co-summary">
+        <div class="checkout-panel">
+          <div class="panel-head">
+            <div class="panel-head-icon"><i class="fa fa-receipt"></i></div>
+            <h3>Tóm Tắt Đơn Hàng</h3>
+          </div>
+          <div class="panel-body">
+            <div class="co-summary-items" id="coSummaryItems">
+              <!-- Filled by JS -->
+            </div>
+
+            <div class="co-coupon">
+              <input type="text" id="co-coupon" placeholder="Mã giảm giá..." />
+              <button onclick="applyCoupon()">Áp Dụng</button>
+            </div>
+
+            <div class="co-price-breakdown">
+              <div class="co-price-row">
+                <span>Tạm tính</span>
+                <span id="co-subtotal">0₫</span>
+              </div>
+              <div class="co-price-row">
+                <span>Phí vận chuyển</span>
+                <span id="co-shipping" class="co-free">Miễn phí</span>
+              </div>
+              <div class="co-price-row" id="co-discount-row" style="display:none;">
+                <span>Giảm giá</span>
+                <span id="co-discount-amt" class="co-discount"></span>
+              </div>
+              <div class="co-price-row" id="co-service-row" style="display:none;">
+                <span>Dịch vụ bổ sung</span>
+                <span id="co-service-amt"></span>
+              </div>
+              <div class="co-price-row total">
+                <span>Tổng Cộng</span>
+                <span class="co-total-amt" id="co-total">0₫</span>
+              </div>
+            </div>
+
+            <button class="co-submit" id="coSubmitBtn" onclick="submitCheckout()">
+              <i class="fa fa-lock"></i>
+              Đặt Hàng Ngay
+            </button>
+            <div class="co-guarantee">
+              <i class="fa fa-shield-alt"></i>
+              Thanh toán an toàn · Mã hóa SSL
+            </div>
+
+            <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border,#e8dfd0);">
+              <p class="co-section-label">Cam kết Lumia</p>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;gap:10px;font-size:0.75rem;color:var(--text-light,#888);">
+                  <i class="fa fa-undo" style="color:var(--gold,#c8a96e);width:14px;"></i>
+                  Đổi trả trong 30 ngày
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:0.75rem;color:var(--text-light,#888);">
+                  <i class="fa fa-certificate" style="color:var(--gold,#c8a96e);width:14px;"></i>
+                  Chứng nhận GIA đi kèm
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:0.75rem;color:var(--text-light,#888);">
+                  <i class="fa fa-sparkles fa-star" style="color:var(--gold,#c8a96e);width:14px;"></i>
+                  Làm bóng miễn phí trọn đời
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- end RIGHT -->
+
+    </div><!-- end Row -->
+  </div>
+</section>
+
+<!-- Success Modal -->
+<div class="co-success-modal" id="coSuccessModal">
+  <div class="co-success-box">
+    <div class="co-success-gem"><i class="fa fa-gem"></i></div>
+    <h3>Đặt Hàng Thành Công!</h3>
+    <p>Cảm ơn <strong id="coSuccessName">bạn</strong> đã tin tưởng Lumia.<br/>
+    Chúng tôi sẽ liên hệ qua <strong id="coSuccessPhone"></strong> trong vòng 2 giờ làm việc để xác nhận đơn hàng.</p>
+    <div class="co-success-order-id" id="coOrderId">ORD-LM-000000</div>
+    <a href="index.html" class="btn-gold" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;">
+      <i class="fa fa-home"></i> Về Trang Chủ
+    </a>
+  </div>
+</div>
+
+<script>
+(function initCheckout() {
+  "use strict";
+
+  const CART_KEY = "Lumia_cart";
+
+  // 1. Kiểm tra trạng thái đăng nhập
+  const loggedUser = JSON.parse(localStorage.getItem("lumia_user"));
+  if (!loggedUser) {
+    // Ẩn lưới thanh toán và breadcrumb để tránh FOUC
+    const grid = document.querySelector(".checkout-main-row");
+    const breadcrumb = document.querySelector(".checkout-breadcrumb");
+    if (grid) grid.style.display = "none";
+    if (breadcrumb) breadcrumb.style.display = "none";
+
+    // Chèn giao diện yêu cầu đăng nhập
+    const page = document.querySelector(".checkout-page > div");
+    if (page) {
+      const banner = document.createElement("div");
+      banner.id = "loginRequiredBanner";
+      banner.style.cssText = `
+        display:flex; flex-direction:column; align-items:center; justify-content:center;
+        padding: 80px 24px; text-align:center; max-width:480px; margin:0 auto;
+      `;
+      banner.innerHTML = `
+        <div style="
+          width:96px;height:96px;border-radius:50%;
+          background:linear-gradient(135deg,rgba(200,169,110,0.12),rgba(200,169,110,0.03));
+          border:1.5px solid rgba(200,169,110,0.25);
+          display:flex;align-items:center;justify-content:center;
+          margin-bottom:28px;
+        ">
+          <i class="fa fa-lock" style="font-size:2.2rem;color:rgba(200,169,110,0.5);"></i>
+        </div>
+        <h2 style="
+          font-family:var(--ff-serif,'Cormorant Garamond',serif);
+          font-size:1.9rem;font-weight:300;letter-spacing:0.08em;
+          color:var(--dark,#1a1409);margin:0 0 12px;
+        ">Yêu Cầu Đăng Nhập</h2>
+        <p style="
+          font-size:0.85rem;color:var(--text-light,#999);line-height:1.8;
+          margin-bottom:36px;max-width:320px;
+        ">Quý khách vui lòng đăng nhập tài khoản Lumia để thực hiện thanh toán và nhận các đặc quyền ưu đãi dành cho hội viên.</p>
+        <a href="dangky.html?redirect=dathang.html" class="btn-gold" style="
+          display:inline-flex;align-items:center;gap:9px;
+          padding:14px 32px;
+          background:linear-gradient(135deg,var(--gold-dark,#b8956a),var(--gold,#c8a96e));
+          border:none;color:var(--dark,#1a1409);
+          font-family:var(--ff-sans,'Montserrat',sans-serif);
+          font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+          text-decoration:none;border-radius:2px;
+          box-shadow:0 6px 20px rgba(200,169,110,0.3);
+          transition:all 0.25s ease;
+        ">
+          <i class="fa fa-sign-in-alt"></i> Đăng Nhập Ngay
+        </a>
+      `;
+      page.appendChild(banner);
+    }
+
+    if (typeof showToast === "function") {
+      showToast("✗ Quý khách vui lòng đăng nhập để tiến hành đặt hàng!");
+    }
+    
+    // Tự động chuyển hướng sau 2.5 giây
+    setTimeout(() => {
+      window.location.href = "dangky.html?redirect=dathang.html";
+    }, 2500);
+    return;
+  }
+
+  function loadCart() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CART_KEY));
+      if (Array.isArray(saved)) return saved;
+    } catch(e) {}
+    return [];
+  }
+
+  function fmt(n) { return n.toLocaleString("vi-VN") + "₫"; }
+
+  let cart = loadCart();
+  let shippingFee = 0;
+  let discountAmt = 0;
+  let serviceAmt = 0;
+
+  // Kiểm tra giỏ hàng trống
+  function checkEmptyCart() {
+    if (!cart.length) {
+      // Hide checkout grid, show full empty-cart banner
+      const grid = document.querySelector(".checkout-main-row");
+      const breadcrumb = document.querySelector(".checkout-breadcrumb");
+      if (grid) grid.style.display = "none";
+      if (breadcrumb) breadcrumb.style.display = "none";
+
+      // Insert empty state banner after breadcrumb
+      const page = document.querySelector(".checkout-page > div");
+      if (page && !document.getElementById("emptyCartBanner")) {
+        const banner = document.createElement("div");
+        banner.id = "emptyCartBanner";
+        banner.style.cssText = `
+          display:flex; flex-direction:column; align-items:center; justify-content:center;
+          padding: 80px 24px; text-align:center; max-width:480px; margin:0 auto;
+        `;
+        banner.innerHTML = `
+          <div style="
+            width:96px;height:96px;border-radius:50%;
+            background:linear-gradient(135deg,rgba(200,169,110,0.12),rgba(200,169,110,0.03));
+            border:1.5px solid rgba(200,169,110,0.25);
+            display:flex;align-items:center;justify-content:center;
+            margin-bottom:28px;
+          ">
+            <i class="fa fa-shopping-bag" style="font-size:2.2rem;color:rgba(200,169,110,0.5);"></i>
+          </div>
+          <h2 style="
+            font-family:var(--ff-serif,'Cormorant Garamond',serif);
+            font-size:1.9rem;font-weight:300;letter-spacing:0.08em;
+            color:var(--dark,#1a1409);margin:0 0 12px;
+          ">Giỏ Hàng Đang Trống</h2>
+          <p style="
+            font-size:0.85rem;color:var(--text-light,#999);line-height:1.8;
+            margin-bottom:36px;max-width:320px;
+          ">Bạn chưa có sản phẩm nào trong giỏ hàng.<br/>Hãy khám phá bộ sưu tập trang sức cao cấp của Lumia.</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
+            <a href="sanpham.html" style="
+              display:inline-flex;align-items:center;gap:9px;
+              padding:14px 32px;
+              background:linear-gradient(135deg,var(--gold-dark,#b8956a),var(--gold,#c8a96e));
+              border:none;color:var(--dark,#1a1409);
+              font-family:var(--ff-sans,'Montserrat',sans-serif);
+              font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+              text-decoration:none;border-radius:2px;
+              box-shadow:0 6px 20px rgba(200,169,110,0.3);
+              transition:all 0.25s ease;
+            ">
+              <i class="fa fa-gem"></i> Khám Phá Sản Phẩm
+            </a>
+            <a href="bst.html" style="
+              display:inline-flex;align-items:center;gap:9px;
+              padding:14px 28px;
+              background:transparent;
+              border:1px solid var(--border,#e0d5c5);
+              color:var(--text-light,#888);
+              font-family:var(--ff-sans,'Montserrat',sans-serif);
+              font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+              text-decoration:none;border-radius:2px;
+              transition:all 0.25s ease;
+            " onmouseover="this.style.borderColor='var(--gold,#c8a96e)';this.style.color='var(--gold-dark,#b8956a)'"
+               onmouseout="this.style.borderColor='var(--border,#e0d5c5)';this.style.color='var(--text-light,#888)'">
+              <i class="fa fa-th-large"></i> Bộ Sưu Tập
+            </a>
+          </div>
+          <div style="
+            margin-top:40px;padding-top:32px;border-top:1px solid var(--border,#e8dfd0);
+            display:flex;gap:28px;flex-wrap:wrap;justify-content:center;
+          ">
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--text-light,#aaa);">
+              <i class="fa fa-truck" style="color:var(--gold,#c8a96e);"></i> Giao hàng miễn phí
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--text-light,#aaa);">
+              <i class="fa fa-undo" style="color:var(--gold,#c8a96e);"></i> Đổi trả 30 ngày
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--text-light,#aaa);">
+              <i class="fa fa-shield-alt" style="color:var(--gold,#c8a96e);"></i> Bảo hành 12 tháng
+            </div>
+          </div>
+        `;
+        page.appendChild(banner);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  // Render summary on right
+  function renderSummary() {
+    const container = document.getElementById("coSummaryItems");
+    if (!container) return;
+    container.innerHTML = cart.map(item => `
+      <div class="co-sum-item">
+        <div class="co-sum-img">
+          ${item.image
+            ? `<img src="${item.image}" alt="${item.name}" onerror="this.parentElement.innerHTML='<div class=\\'placeholder-icon\\'><i class=\\'fa fa-gem\\'></i></div>'">`
+            : `<div class="placeholder-icon"><i class="fa fa-gem"></i></div>`}
+        </div>
+        <div class="co-sum-name">
+          ${item.name}
+          <span class="co-sum-qty">x${item.qty}</span>
+        </div>
+        <div class="co-sum-price">${fmt(item.price * item.qty)}</div>
+      </div>
+    `).join("");
+    updateTotals();
+  }
+
+  function getSubtotal() {
+    return cart.reduce((s, i) => s + i.price * i.qty, 0);
+  }
+
+  function updateTotals() {
+    const sub = getSubtotal();
+    const total = sub + shippingFee - discountAmt + serviceAmt;
+
+    document.getElementById("co-subtotal").textContent = fmt(sub);
+
+    const shipEl = document.getElementById("co-shipping");
+    if (shippingFee === 0) {
+      shipEl.textContent = "Miễn phí";
+      shipEl.className = "co-free";
+    } else {
+      shipEl.textContent = fmt(shippingFee);
+      shipEl.className = "";
+    }
+
+    if (discountAmt > 0) {
+      document.getElementById("co-discount-row").style.display = "flex";
+      document.getElementById("co-discount-amt").textContent = "−" + fmt(discountAmt);
+    } else {
+      document.getElementById("co-discount-row").style.display = "none";
+    }
+
+    if (serviceAmt > 0) {
+      document.getElementById("co-service-row").style.display = "flex";
+      document.getElementById("co-service-amt").textContent = "+" + fmt(serviceAmt);
+    } else {
+      document.getElementById("co-service-row").style.display = "none";
+    }
+
+    document.getElementById("co-total").textContent = fmt(Math.max(0, total));
+  }
+
+  // Delivery selection
+  document.querySelectorAll(".co-delivery-opt").forEach(opt => {
+    opt.addEventListener("click", function() {
+      document.querySelectorAll(".co-delivery-opt").forEach(o => o.classList.remove("selected"));
+      this.classList.add("selected");
+      this.querySelector("input").checked = true;
+      const val = this.querySelector("input").value;
+      shippingFee = val === "express" ? 50000 : 0;
+      updateTotals();
+    });
+  });
+
+  // Payment selection
+  document.querySelectorAll(".co-pay-opt").forEach(opt => {
+    opt.addEventListener("click", function() {
+      document.querySelectorAll(".co-pay-opt").forEach(o => o.classList.remove("selected"));
+      this.classList.add("selected");
+      this.querySelector("input").checked = true;
+    });
+  });
+
+  // Service checkboxes
+  document.querySelectorAll(".co-service-chk").forEach(label => {
+    const chk = label.querySelector("input[type='checkbox']");
+    if (chk) {
+      chk.addEventListener("change", function() {
+        const price = parseInt(label.dataset.price) || 0;
+        if (this.checked) {
+          label.classList.add("checked");
+          serviceAmt += price;
+        } else {
+          label.classList.remove("checked");
+          serviceAmt -= price;
+        }
+        updateTotals();
+      });
+    }
+  });
+
+  // Coupon (demo)
+  window.applyCoupon = function() {
+    const code = document.getElementById("co-coupon").value.trim().toUpperCase();
+    if (code === "Lumia10") {
+      discountAmt = Math.round(getSubtotal() * 0.1);
+      updateTotals();
+      if (typeof showToast === "function") showToast("✓ Áp dụng mã giảm 10% thành công!");
+    } else if (code === "WELCOME") {
+      discountAmt = 500000;
+      updateTotals();
+      if (typeof showToast === "function") showToast("✓ Áp dụng mã giảm 500.000₫ thành công!");
+    } else {
+      if (typeof showToast === "function") showToast("✗ Mã giảm giá không hợp lệ.");
+    }
+  };
+
+  // Submit
+  window.submitCheckout = function() {
+    if (!cart.length) return;
+    const name = document.getElementById("co-name").value.trim();
+    const phone = document.getElementById("co-phone").value.trim();
+    const email = document.getElementById("co-email").value.trim();
+    const address = document.getElementById("co-address").value.trim();
+
+    if (!name) { document.getElementById("co-name").focus(); if(typeof showToast==="function") showToast("✗ Vui lòng nhập họ tên!"); return; }
+    if (!phone) { document.getElementById("co-phone").focus(); if(typeof showToast==="function") showToast("✗ Vui lòng nhập số điện thoại!"); return; }
+    if (!email) { document.getElementById("co-email").focus(); if(typeof showToast==="function") showToast("✗ Vui lòng nhập email!"); return; }
+    if (!address) { document.getElementById("co-address").focus(); if(typeof showToast==="function") showToast("✗ Vui lòng nhập địa chỉ giao hàng!"); return; }
+
+    const orderId = "ORD-LM-" + Date.now().toString().slice(-6);
+    document.getElementById("coSuccessName").textContent = name;
+    document.getElementById("coSuccessPhone").textContent = phone;
+    document.getElementById("coOrderId").textContent = orderId;
+    document.getElementById("coSuccessModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+
+    // Lưu đơn hàng vào danh sách đơn hàng
+    try {
+      const orders = JSON.parse(localStorage.getItem('Lumia_orders') || '[]');
+      const sub = getSubtotal();
+      const total = sub + shippingFee - discountAmt + serviceAmt;
+      const orderDate = new Date().toLocaleDateString('vi-VN', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      const newOrder = {
+        id: orderId,
+        date: orderDate,
+        name: name,
+        phone: phone,
+        email: email,
+        address: address || "123 Đồng Khởi, Quận 1, TP.HCM",
+        items: cart.map(item => ({
+          name: item.name,
+          price: item.price,
+          qty: item.qty,
+          image: item.image
+        })),
+        subtotal: sub,
+        shipping: shippingFee,
+        discount: discountAmt,
+        service: serviceAmt,
+        total: Math.max(0, total),
+        status: "Đang xử lý"
+      };
+      orders.unshift(newOrder); // Thêm vào đầu danh sách
+      localStorage.setItem('Lumia_orders', JSON.stringify(orders));
+      
+      // Đồng thời cộng điểm tích lũy cho người dùng đăng nhập
+      const loggedUser = JSON.parse(localStorage.getItem('lumia_user'));
+      if (loggedUser && loggedUser.email === email) {
+        // Tích lũy 10% giá trị đơn hàng làm điểm
+        const earnedPoints = Math.round(total / 1000);
+        loggedUser.points = (loggedUser.points || 0) + earnedPoints;
+        if (loggedUser.points > 20000) loggedUser.rank = "Hội Viên Kim Cương";
+        else if (loggedUser.points > 10000) loggedUser.rank = "Hội Viên Bạch Kim";
+        else if (loggedUser.points > 5000) loggedUser.rank = "Hội Viên Vàng";
+        localStorage.setItem('lumia_user', JSON.stringify(loggedUser));
+      }
+    } catch(e) { console.error("Lỗi lưu đơn hàng: ", e); }
+
+    // Clear cart after order
+    localStorage.removeItem(CART_KEY);
+  };
+
+  // Autofill fields if user is logged in
+  function autofillUser() {
+    try {
+      const user = JSON.parse(localStorage.getItem('lumia_user'));
+      if (user) {
+        const nameInput = document.getElementById("co-name");
+        const phoneInput = document.getElementById("co-phone");
+        const emailInput = document.getElementById("co-email");
+        const addressInput = document.getElementById("co-address");
+        if (nameInput && !nameInput.value) nameInput.value = user.fullname || "";
+        if (phoneInput && !phoneInput.value) phoneInput.value = user.phone || "";
+        if (emailInput && !emailInput.value) emailInput.value = user.email || "";
+        if (addressInput && !addressInput.value) addressInput.value = user.address || "";
+      }
+    } catch(e) {}
+  }
+
+  // Init
+  if (checkEmptyCart()) return;
+  renderSummary();
+  autofillUser();
+})();
+</script>
+
+<!-- ═══════════════════════════════════════════════
+     PHẦN 3: FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="container footer-grid">
+
+      <!-- Brand -->
+      <div class="footer-col brand-col">
+        <img src="images/logowebtrangsuc.png" alt="Lumia Logo" class="footer-logo" />
+        <p class="footer-tagline">Chế tác vẻ đẹp, lưu giữ ký ức — Lumia đồng hành cùng mọi khoảnh khắc đặc biệt trong cuộc đời bạn.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://tiktok.com" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="footer-col">
+        <h4>Danh Mục</h4>
+        <ul>
+          <li><a href="sanpham.html#nhan">Nhẫn Kim Cương</a></li>
+          <li><a href="sanpham.html#vong">Vòng & Lắc Tay</a></li>
+          <li><a href="sanpham.html#day-chuyen">Dây Chuyền</a></li>
+          <li><a href="sanpham.html#bong-tai">Bông Tai</a></li>
+          <li><a href="bst.html#collections">Bộ Sưu Tập Mới</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hỗ Trợ</h4>
+        <ul>
+          <li><a href="gioithieu.html">Giới Thiệu Lumia</a></li>
+          <li><a href="dathang.html">Đặt Hàng</a></li>
+          <li><a href="lienhe.html">Liên Hệ</a></li>
+          <li><a href="#" onclick="openLumiaModal('modal-exchange-policy'); return false;">Chính Sách Đổi Trả</a></li>
+          <li><a href="#" onclick="openLumiaModal('modal-ring-size'); return false;">Hướng Dẫn Cỡ Nhẫn</a></li>
+          <li><a href="https://www.gia.edu" target="_blank" rel="noopener">GIA International ↗</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact & Info -->
+      <div class="footer-col contact-col">
+        <h4>Thông Tin Liên Hệ</h4>
+        <address>
+          <p><i class="fa fa-map-marker-alt"></i> <span><strong>Cửa hàng:</strong> 123 Đồng Khởi, Quận 1, <span style="white-space: nowrap;">TP. Hồ Chí Minh</span></span></p>
+          <p><i class="fa fa-phone"></i> <span><strong>Hotline:</strong> <a href="tel:0827339795">0827 339 795</a></span></p>
+          <p><i class="fa fa-envelope"></i> <span><strong>Email:</strong> <a href="mailto:Lumia@jewelry.vn">Lumia@jewelry.vn</a></span></p>
+        </address>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Developer Credit Bar -->
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <div class="dev-info">
+        <div class="dev-card">
+          <i class="fa fa-user-circle"></i>
+          <div>
+            <strong>Sinh viên thực hiện:</strong> Nguyễn Thị Ngọc Tuyết
+          </div>
+        </div>
+        <div class="dev-card">
+          <i class="fa fa-graduation-cap"></i>
+          <div>
+            <strong>Lớp:</strong> CD25TKDH
+          </div>
+        </div>
+        <div class="dev-card">
+          <i class="fa fa-university"></i>
+          <div>
+            <strong>Trường:</strong> Cao Đẳng Kỹ Thuật Công Nghệ BR-VT
+          </div>
+        </div>
+      </div>
+      <p class="copyright">© 2025 Lumia Fine Jewellery. All rights reserved. | Bài tập môn Thiết Kế Web</p>
+    </div>
+  </div>
+
+  <!-- Modal Chính Sách Đổi Trả -->
+  <div id="modal-exchange-policy" class="lumia-modal-backdrop">
+    <div class="lumia-modal-content">
+      <button class="lumia-modal-close" onclick="closeLumiaModal('modal-exchange-policy')">✖</button>
+      <div class="lumia-modal-header">
+        <h3>Chính Sách Đổi Trả & Bảo Hành</h3>
+        <div class="gold-divider"><span>◆</span> <span>◆</span> <span>◆</span></div>
+      </div>
+      <div class="lumia-modal-body">
+        <ul class="policy-list">
+          <li>
+            <strong>1. Thời Gian Đổi Trả Hợp Lệ</strong>
+            Lumia hỗ trợ đổi hàng trong vòng 30 ngày kể từ ngày nhận hàng thành công. Áp dụng cho mọi sản phẩm trang sức vàng, bạc, bạch kim.
+          </li>
+          <li>
+            <strong>2. Điều Kiện Đổi Trả Sản Phẩm</strong>
+            Sản phẩm phải còn nguyên vẹn 100%, chưa qua sử dụng, có đầy đủ hộp đựng, chứng thư kiểm định đá quý (nếu có) và hóa đơn mua hàng gốc đi kèm.
+          </li>
+          <li>
+            <strong>3. Chính Sách Hoàn Tiền</strong>
+            Hỗ trợ hoàn trả 100% giá trị sản phẩm hoặc đổi sang sản phẩm mới có giá trị tương đương hoặc lớn hơn (khách hàng bù phần chênh lệch). Miễn phí vận chuyển đổi hàng.
+          </li>
+          <li>
+            <strong>4. Chính Sách Bảo Hành Cao Cấp</strong>
+            Bảo hành trọn đời lỗi kỹ thuật của sản phẩm. Miễn phí đánh bóng, xi mạ bạch kim/vàng tây và vệ sinh siêu âm vĩnh viễn tại tất cả cửa hàng Lumia.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hướng Dẫn Chọn Cỡ Nhẫn -->
+  <div id="modal-ring-size" class="lumia-modal-backdrop">
+    <div class="lumia-modal-content">
+      <button class="lumia-modal-close" onclick="closeLumiaModal('modal-ring-size')">✖</button>
+      <div class="lumia-modal-header">
+        <h3>Hướng Dẫn Chọn Cỡ Nhẫn</h3>
+        <div class="gold-divider"><span>◆</span> <span>◆</span> <span>◆</span></div>
+      </div>
+      <div class="lumia-modal-body">
+        <p style="margin-bottom: 20px;">Dưới đây là bảng đo đường kính ngón tay chuẩn để quý khách tham khảo khi lựa chọn nhẫn phù hợp:</p>
+        <table class="size-guide-table">
+          <thead>
+            <tr>
+              <th>Cỡ Nhẫn (Size)</th>
+              <th>Đường Kính Lòng (mm)</th>
+              <th>Chu Vi Ngón Tay (mm)</th>
+              <th>Phù Hợp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Size 8</strong></td>
+              <td>14.8 mm</td>
+              <td>46.5 mm</td>
+              <td>Tay nhỏ / Nữ mảnh mai</td>
+            </tr>
+            <tr>
+              <td><strong>Size 10</strong></td>
+              <td>15.6 mm</td>
+              <td>49.0 mm</td>
+              <td>Nữ phổ thông</td>
+            </tr>
+            <tr>
+              <td><strong>Size 12</strong></td>
+              <td>16.5 mm</td>
+              <td>51.8 mm</td>
+              <td>Nữ đầy đặn / Nam tay nhỏ</td>
+            </tr>
+            <tr>
+              <td><strong>Size 14</strong></td>
+              <td>17.2 mm</td>
+              <td>54.0 mm</td>
+              <td>Nam phổ thông</td>
+            </tr>
+            <tr>
+              <td><strong>Size 16</strong></td>
+              <td>18.0 mm</td>
+              <td>56.5 mm</td>
+              <td>Nam đầy đặn / Tay lớn</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <div style="margin-top:24px;border-top:1px dashed var(--border,#eee);padding-top:20px;font-size:0.78rem;color:#777;">
+          <strong style="color:var(--dark,#1a1409);display:block;margin-bottom:6px;"><i class="fa fa-info-circle" style="color:var(--gold,#c8a96e);"></i> Mẹo Đo Tại Nhà:</strong>
+          Sử dụng một sợi chỉ nhỏ hoặc mảnh giấy quấn sát quanh ngón tay đeo nhẫn, đánh dấu điểm giao nhau và dùng thước thẳng đo độ dài sợi chỉ (đây là Chu Vi). Tra bảng trên để chọn size tương ứng.
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Nút cuộn lên đầu trang -->
+<button class="scroll-top" id="scrollTop" title="Lên đầu trang">
+  <i class="fa fa-chevron-up"></i>
+</button>
+
+<!-- Lớp phủ Hộp thoại Đặt Hàng -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-icon"><i class="fa fa-check-circle"></i></div>
+    <h3>Đặt Hàng Thành Công!</h3>
+    <p>Cảm ơn <strong id="modalName">bạn</strong>! Chúng tôi đã nhận được yêu cầu của bạn và sẽ liên hệ qua số <strong id="modalPhone"></strong> trong vòng 2 giờ làm việc.</p>
+    <button class="btn-gold" id="modalCloseBtn">Tuyệt Vời!</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NGĂN KÉO DANH SÁCH YÊU THÍCH BÊN HÔNG
+═══════════════════════════════════════════════ -->
+<div class="wishlist-sidebar-overlay" id="wishlistOverlay"></div>
+<div class="wishlist-sidebar" id="wishlistSidebar">
+  <div class="wishlist-sidebar-header">
+    <h3>Sản Phẩm Yêu Thích</h3>
+    <button class="wishlist-sidebar-close" id="wishlistClose">✕</button>
+  </div>
+  
+  <div class="wishlist-sidebar-items" id="wishlistItemsContainer">
+    <!-- Load dynamically by JS -->
+  </div>
+  
+  <div class="wishlist-sidebar-footer">
+    <button class="btn-gold" id="wishlistAddAllToCart">Thêm tất cả vào giỏ</button>
+    <button class="btn-outline btn-continue" id="wishlistContinue">Tiếp tục mua sắm</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NGĂN KÉO GIỎ HÀNG BÊN HÔNG
+═══════════════════════════════════════════════ -->
+<div class="cart-sidebar-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar-header">
+    <h3>Giỏ Hàng Của Bạn</h3>
+    <button class="cart-sidebar-close" id="cartClose">✕</button>
+  </div>
+  
+  <div class="cart-sidebar-items" id="cartItemsContainer">
+    <!-- Các sản phẩm trong giỏ hàng sẽ được load tự động bằng JS -->
+  </div>
+  
+  <div class="cart-sidebar-footer">
+    <div class="cart-total">
+      <span>Tạm tính:</span>
+      <strong id="cartSubtotal">0₫</strong>
+    </div>
+    <div class="cart-actions">
+      <a href="dathang.html" class="btn-gold btn-checkout">Tiến Hành Đặt Hàng</a>
+      <button class="btn-outline btn-continue" id="cartContinue">Tiếp Tục Mua Sắm</button>
+    </div>
+  </div>
+</div>
+
+<button id="chatbot-toggle" title="Trợ lý Lumia">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </svg>
+</button>
+
+<div id="chatbot-container">
+    <div id="chatbot-header">
+        DỊCH VỤ KHÁCH HÀNG
+        <span id="close-chat">✖</span>
+    </div>
+
+    <div id="chat-window">
+        <div class="message bot-message">
+            Kính chào quý khách! Tôi có thể giúp gì cho bạn hôm nay? Vui lòng chọn câu hỏi bên dưới hoặc nhập nội dung bạn cần hỗ trợ.
+        </div>
+    </div>
+
+    <div id="quick-replies">
+        </div>
+
+    <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Nhập câu hỏi của bạn...">
+        <button id="send-btn">Gửi</button>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="scripts/chatbot.js"></script>
+<script src="scripts/script.js"></script>
+
+<style>
+.btn-register-header {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px;
+  background: linear-gradient(135deg, var(--gold-dark, #b8956a) 0%, var(--gold, #c8a96e) 100%);
+  border: none; color: var(--dark, #1a1409);
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer; border-radius: 20px; transition: all 0.25s ease; white-space: nowrap;
+  text-decoration: none;
+}
+.btn-register-header:hover { box-shadow: 0 4px 18px rgba(200,169,110,0.4); transform: translateY(-1px); color: var(--dark, #1a1409); }
+.btn-register-header span { display: none; }
+@media (min-width: 900px) { .btn-register-header span { display: inline; } }
+</style>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

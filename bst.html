@@ -1,0 +1,693 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumia – Trang Sức Cao Cấp</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="styles/style.css" />
+  <script>if(localStorage.getItem('lumia_user'))document.documentElement.classList.add('user-logged-in');</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     PHẦN 1: HEADER – BANNER & MENU
+═══════════════════════════════════════════════ -->
+<header class="site-header" id="top">
+
+  <div class="topbar">
+    <span><i class="fa fa-phone"></i> Hotline: 0827 339 795</span>
+    <span><i class="fa fa-envelope"></i> Lumia@jewelry.vn</span>
+    <span><i class="fa fa-map-marker-alt"></i> 123 Đồng Khởi, Q.1, TP.HCM</span>
+  </div>
+
+  <div class="header-main">
+    
+    <a href="#top" class="logo-link">
+      <img src="images/logowebtrangsuc.png" alt="Lumia Logo" class="logo-img" />
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="gioithieu.html">Giới Thiệu</a></li>
+        <li class="dropdown">
+          <a href="#collections">Bộ Sưu Tập <i class="fa fa-chevron-down fa-xs"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#" class="nav-cat-link" data-cat="nhan"><i class="fa fa-gem"></i> Nhẫn Kim Cương</a></li>
+            <li><a href="#" class="nav-cat-link" data-cat="vong"><i class="fa fa-circle-notch"></i> Vòng & Lắc Tay</a></li>
+            <li><a href="#" class="nav-cat-link" data-cat="day-chuyen"><i class="fa fa-link"></i> Dây Chuyền</a></li>
+            <li><a href="#" class="nav-cat-link" data-cat="bong-tai"><i class="fa fa-certificate"></i> Bông Tai</a></li>
+          </ul>
+        </li>
+        <li><a href="sanpham.html">Tất Cả Sản Phẩm</a></li>
+        <li><a href="dathang.html">Đặt Hàng</a></li>
+        <li><a href="lienhe.html">Liên Hệ</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      <a href="#" title="Tìm kiếm" id="headerSearchIcon"><i class="fa fa-search"></i></a>
+      <a href="#" title="Yêu thích" id="wishlistToggleBtn"><i class="fa fa-heart"></i><span class="badge" id="wishlistBadge" style="display:none;">0</span></a>
+      <a href="#" title="Giỏ hàng" id="cartToggleBtn"><i class="fa fa-shopping-bag"></i><span class="badge" id="cartBadge">0</span></a>
+      <a href="dangky.html" class="btn-register-header" id="headerUserBtn" title="Đăng Ký Tài Khoản">
+        <i class="fa fa-user-plus"></i><span>Đăng Ký</span>
+      </a>
+      <script>
+        (function() {
+          try {
+            var btn = document.getElementById("headerUserBtn");
+            if (btn) {
+              var u = JSON.parse(localStorage.getItem("lumia_user"));
+              if (u) {
+                btn.href = "taikhoan.html";
+                btn.title = "Tài Khoản Của Tôi";
+                var icon = btn.querySelector("i");
+                if (icon) icon.className = "fa fa-user";
+                var text = btn.querySelector("span");
+                if (text) {
+                  var parts = u.fullname.trim().split(" ");
+                  text.textContent = parts[parts.length - 1] || "Tài Khoản";
+                }
+              }
+              btn.classList.add("ready");
+            }
+          } catch(e){}
+        })();
+      </script>
+    </div>
+  </div>
+</header>
+
+	<!-- ── BỘ SƯU TẬP ── -->
+  <section class="section collections" id="collections">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Danh Mục</span>
+        <h2 class="section-title">Bộ Sưu Tập Nổi Bật</h2>
+        <div class="gold-divider"><span>◆</span></div>
+      </div>
+      <div class="category-grid">
+        <a href="#" class="cat-card" data-cat="nhan" data-label="Nhẫn Kim Cương">
+          <div class="cat-img-wrap">
+            <img src="images/Nhẫn Bạc Ý Khảm Kim Cương Moissanite Hoa Đào.jpg" alt="Nhẫn Kim Cương" loading="lazy"/>
+            <div class="cat-overlay"><span>Xem Bộ Sưu Tập</span></div>
+          </div>
+          <h3>Nhẫn Kim Cương</h3>
+          <p>Từ 12.500.000₫</p>
+        </a>
+        <a href="#" class="cat-card" data-cat="vong" data-label="Vòng & Lắc Tay">
+          <div class="cat-img-wrap">
+            <img src="images/Lắc Tay Bạc S925 Hoa Đào Đá Hồng Thạch Anh.jpg" alt="Vòng & Lắc" loading="lazy"/>
+            <div class="cat-overlay"><span>Xem Bộ Sưu Tập</span></div>
+          </div>
+          <h3>Vòng & Lắc Tay</h3>
+          <p>Từ 8.200.000₫</p>
+        </a>
+        <a href="#" class="cat-card" data-cat="day-chuyen" data-label="Dây Chuyền Vàng">
+          <div class="cat-img-wrap">
+            <img src="images/Vòng Cổ Bạc Ý Cỏ 4 Lá May Mắn Đá Đen Onyx.jpg" alt="Dây Chuyền" loading="lazy"/>
+            <div class="cat-overlay"><span>Xem Bộ Sưu Tập</span></div>
+          </div>
+          <h3>Dây Chuyền Vàng</h3>
+          <p>Từ 6.800.000₫</p>
+        </a>
+        <a href="#" class="cat-card" data-cat="bong-tai" data-label="Bông Tai Đá Quý">
+          <div class="cat-img-wrap">
+            <img src="images/Bông Tai Bạc S925 Hình Thiên Nga Đính Đá.jpg" alt="Bông Tai" loading="lazy"/>
+            <div class="cat-overlay"><span>Xem Bộ Sưu Tập</span></div>
+          </div>
+          <h3>Bông Tai Đá Quý</h3>
+          <p>Từ 4.500.000₫</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SẢN PHẨM NỔI BẬT ── -->
+  <section class="section featured-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Best Sellers</span>
+        <h2 class="section-title">Sản Phẩm Được Yêu Thích</h2>
+        <div class="gold-divider"><span>◆</span></div>
+      </div>
+      <div class="products-grid" id="bestSellersGrid">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+      <div class="center-btn">
+        <a href="#collections" class="btn-gold">Xem Tất Cả Sản Phẩm</a>
+      </div>
+    </div>
+  </section>
+
+<!-- ═══════════════════════════════════════════════
+     PHẦN 3: FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="container footer-grid">
+
+      <!-- Brand -->
+      <div class="footer-col brand-col">
+        <img src="images/logowebtrangsuc.png" alt="Lumia Logo" class="footer-logo" />
+        <p class="footer-tagline">Chế tác vẻ đẹp, lưu giữ ký ức — Lumia đồng hành cùng mọi khoảnh khắc đặc biệt trong cuộc đời bạn.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://tiktok.com" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="footer-col">
+        <h4>Danh Mục</h4>
+        <ul>
+          <li><a href="sanpham.html#nhan">Nhẫn Kim Cương</a></li>
+          <li><a href="sanpham.html#vong">Vòng & Lắc Tay</a></li>
+          <li><a href="sanpham.html#day-chuyen">Dây Chuyền</a></li>
+          <li><a href="sanpham.html#bong-tai">Bông Tai</a></li>
+          <li><a href="bst.html#collections">Bộ Sưu Tập Mới</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hỗ Trợ</h4>
+        <ul>
+          <li><a href="gioithieu.html">Giới Thiệu Lumia</a></li>
+          <li><a href="dathang.html">Đặt Hàng</a></li>
+          <li><a href="lienhe.html">Liên Hệ</a></li>
+          <li><a href="#" onclick="openLumiaModal('modal-exchange-policy'); return false;">Chính Sách Đổi Trả</a></li>
+          <li><a href="#" onclick="openLumiaModal('modal-ring-size'); return false;">Hướng Dẫn Cỡ Nhẫn</a></li>
+          <li><a href="https://www.gia.edu" target="_blank" rel="noopener">GIA International ↗</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact & Info -->
+      <div class="footer-col contact-col">
+        <h4>Thông Tin Liên Hệ</h4>
+        <address>
+          <p><i class="fa fa-map-marker-alt"></i> <span><strong>Cửa hàng:</strong> 123 Đồng Khởi, Quận 1, <span style="white-space: nowrap;">TP. Hồ Chí Minh</span></span></p>
+          <p><i class="fa fa-phone"></i> <span><strong>Hotline:</strong> <a href="tel:0827339795">0827 339 795</a></span></p>
+          <p><i class="fa fa-envelope"></i> <span><strong>Email:</strong> <a href="mailto:Lumia@jewelry.vn">Lumia@jewelry.vn</a></span></p>
+        </address>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Developer Credit Bar -->
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <div class="dev-info">
+        <div class="dev-card">
+          <i class="fa fa-user-circle"></i>
+          <div>
+            <strong>Sinh viên thực hiện:</strong> Nguyễn Thị Ngọc Tuyết
+          </div>
+        </div>
+        <div class="dev-card">
+          <i class="fa fa-graduation-cap"></i>
+          <div>
+            <strong>Lớp:</strong> CD25TKDH
+          </div>
+        </div>
+        <div class="dev-card">
+          <i class="fa fa-university"></i>
+          <div>
+            <strong>Trường:</strong> Cao Đẳng Kỹ Thuật Công Nghệ BR-VT
+          </div>
+        </div>
+      </div>
+      <p class="copyright">© 2025 Lumia Fine Jewellery. All rights reserved. | Bài tập môn Thiết Kế Web</p>
+    </div>
+  </div>
+
+  <!-- Modal Chính Sách Đổi Trả -->
+  <div id="modal-exchange-policy" class="lumia-modal-backdrop">
+    <div class="lumia-modal-content">
+      <button class="lumia-modal-close" onclick="closeLumiaModal('modal-exchange-policy')">✖</button>
+      <div class="lumia-modal-header">
+        <h3>Chính Sách Đổi Trả & Bảo Hành</h3>
+        <div class="gold-divider"><span>◆</span> <span>◆</span> <span>◆</span></div>
+      </div>
+      <div class="lumia-modal-body">
+        <ul class="policy-list">
+          <li>
+            <strong>1. Thời Gian Đổi Trả Hợp Lệ</strong>
+            Lumia hỗ trợ đổi hàng trong vòng 30 ngày kể từ ngày nhận hàng thành công. Áp dụng cho mọi sản phẩm trang sức vàng, bạc, bạch kim.
+          </li>
+          <li>
+            <strong>2. Điều Kiện Đổi Trả Sản Phẩm</strong>
+            Sản phẩm phải còn nguyên vẹn 100%, chưa qua sử dụng, có đầy đủ hộp đựng, chứng thư kiểm định đá quý (nếu có) và hóa đơn mua hàng gốc đi kèm.
+          </li>
+          <li>
+            <strong>3. Chính Sách Hoàn Tiền</strong>
+            Hỗ trợ hoàn trả 100% giá trị sản phẩm hoặc đổi sang sản phẩm mới có giá trị tương đương hoặc lớn hơn (khách hàng bù phần chênh lệch). Miễn phí vận chuyển đổi hàng.
+          </li>
+          <li>
+            <strong>4. Chính Sách Bảo Hành Cao Cấp</strong>
+            Bảo hành trọn đời lỗi kỹ thuật của sản phẩm. Miễn phí đánh bóng, xi mạ bạch kim/vàng tây và vệ sinh siêu âm vĩnh viễn tại tất cả cửa hàng Lumia.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hướng Dẫn Chọn Cỡ Nhẫn -->
+  <div id="modal-ring-size" class="lumia-modal-backdrop">
+    <div class="lumia-modal-content">
+      <button class="lumia-modal-close" onclick="closeLumiaModal('modal-ring-size')">✖</button>
+      <div class="lumia-modal-header">
+        <h3>Hướng Dẫn Chọn Cỡ Nhẫn</h3>
+        <div class="gold-divider"><span>◆</span> <span>◆</span> <span>◆</span></div>
+      </div>
+      <div class="lumia-modal-body">
+        <p style="margin-bottom: 20px;">Dưới đây là bảng đo đường kính ngón tay chuẩn để quý khách tham khảo khi lựa chọn nhẫn phù hợp:</p>
+        <table class="size-guide-table">
+          <thead>
+            <tr>
+              <th>Cỡ Nhẫn (Size)</th>
+              <th>Đường Kính Lòng (mm)</th>
+              <th>Chu Vi Ngón Tay (mm)</th>
+              <th>Phù Hợp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Size 8</strong></td>
+              <td>14.8 mm</td>
+              <td>46.5 mm</td>
+              <td>Tay nhỏ / Nữ mảnh mai</td>
+            </tr>
+            <tr>
+              <td><strong>Size 10</strong></td>
+              <td>15.6 mm</td>
+              <td>49.0 mm</td>
+              <td>Nữ phổ thông</td>
+            </tr>
+            <tr>
+              <td><strong>Size 12</strong></td>
+              <td>16.5 mm</td>
+              <td>51.8 mm</td>
+              <td>Nữ đầy đặn / Nam tay nhỏ</td>
+            </tr>
+            <tr>
+              <td><strong>Size 14</strong></td>
+              <td>17.2 mm</td>
+              <td>54.0 mm</td>
+              <td>Nam phổ thông</td>
+            </tr>
+            <tr>
+              <td><strong>Size 16</strong></td>
+              <td>18.0 mm</td>
+              <td>56.5 mm</td>
+              <td>Nam đầy đặn / Tay lớn</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <div style="margin-top:24px;border-top:1px dashed var(--border,#eee);padding-top:20px;font-size:0.78rem;color:#777;">
+          <strong style="color:var(--dark,#1a1409);display:block;margin-bottom:6px;"><i class="fa fa-info-circle" style="color:var(--gold,#c8a96e);"></i> Mẹo Đo Tại Nhà:</strong>
+          Sử dụng một sợi chỉ nhỏ hoặc mảnh giấy quấn sát quanh ngón tay đeo nhẫn, đánh dấu điểm giao nhau và dùng thước thẳng đo độ dài sợi chỉ (đây là Chu Vi). Tra bảng trên để chọn size tương ứng.
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Nút cuộn lên đầu trang -->
+<button class="scroll-top" id="scrollTop" title="Lên đầu trang">
+  <i class="fa fa-chevron-up"></i>
+</button>
+
+<!-- Lớp phủ Hộp thoại Đặt Hàng -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-icon"><i class="fa fa-check-circle"></i></div>
+    <h3>Đặt Hàng Thành Công!</h3>
+    <p>Cảm ơn <strong id="modalName">bạn</strong>! Chúng tôi đã nhận được yêu cầu của bạn và sẽ liên hệ qua số <strong id="modalPhone"></strong> trong vòng 2 giờ làm việc.</p>
+    <button class="btn-gold" id="modalCloseBtn">Tuyệt Vời!</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NGĂN KÉO DANH SÁCH YÊU THÍCH BÊN HÔNG
+═══════════════════════════════════════════════ -->
+<div class="wishlist-sidebar-overlay" id="wishlistOverlay"></div>
+<div class="wishlist-sidebar" id="wishlistSidebar">
+  <div class="wishlist-sidebar-header">
+    <h3>Sản Phẩm Yêu Thích</h3>
+    <button class="wishlist-sidebar-close" id="wishlistClose">✕</button>
+  </div>
+  
+  <div class="wishlist-sidebar-items" id="wishlistItemsContainer">
+    <!-- Load dynamically by JS -->
+  </div>
+  
+  <div class="wishlist-sidebar-footer">
+    <button class="btn-gold" id="wishlistAddAllToCart">Thêm tất cả vào giỏ</button>
+    <button class="btn-outline btn-continue" id="wishlistContinue">Tiếp tục mua sắm</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NGĂN KÉO GIỎ HÀNG BÊN HÔNG
+═══════════════════════════════════════════════ -->
+<div class="cart-sidebar-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar-header">
+    <h3>Giỏ Hàng Của Bạn</h3>
+    <button class="cart-sidebar-close" id="cartClose">✕</button>
+  </div>
+  
+  <div class="cart-sidebar-items" id="cartItemsContainer">
+    <!-- Các sản phẩm trong giỏ hàng sẽ được load tự động bằng JS -->
+  </div>
+  
+  <div class="cart-sidebar-footer">
+    <div class="cart-total">
+      <span>Tạm tính:</span>
+      <strong id="cartSubtotal">0₫</strong>
+    </div>
+    <div class="cart-actions">
+      <a href="dathang.html" class="btn-gold btn-checkout">Tiến Hành Đặt Hàng</a>
+      <button class="btn-outline btn-continue" id="cartContinue">Tiếp Tục Mua Sắm</button>
+    </div>
+  </div>
+</div>
+
+<button id="chatbot-toggle" title="Trợ lý Lumia">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;">
+     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </svg>
+</button>
+
+<div id="chatbot-container">
+    <div id="chatbot-header">
+        DỊCH VỤ KHÁCH HÀNG
+        <span id="close-chat">✖</span>
+    </div>
+
+    <div id="chat-window">
+        <div class="message bot-message">
+            Kính chào quý khách! Tôi có thể giúp gì cho bạn hôm nay? Vui lòng chọn câu hỏi bên dưới hoặc nhập nội dung bạn cần hỗ trợ.
+        </div>
+    </div>
+
+    <div id="quick-replies">
+        </div>
+
+    <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Nhập câu hỏi của bạn...">
+        <button id="send-btn">Gửi</button>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="scripts/chatbot.js"></script>
+<script src="scripts/script.js"></script>
+
+<style>
+/* ── Nút Đăng Ký ── */
+.btn-register-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  background: linear-gradient(135deg, var(--gold-dark, #b8956a) 0%, var(--gold, #c8a96e) 100%);
+  border: none;
+  color: var(--dark, #1a1409);
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn-register-header:hover {
+  box-shadow: 0 4px 18px rgba(200,169,110,0.4);
+  transform: translateY(-1px);
+  color: var(--dark, #1a1409);
+}
+.btn-register-header span { display: none; }
+@media (min-width: 900px) { .btn-register-header span { display: inline; } }
+</style>
+
+<!-- ═══════════════════════════════════════════════
+     POPUP BỘ SƯU TẬP
+═══════════════════════════════════════════════ -->
+<style>
+/* ── Overlay ── */
+.bst-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15,10,3,0.78);
+  z-index: 9000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  padding: 20px;
+}
+.bst-overlay.active { display: flex; }
+
+/* ── Modal box ── */
+.bst-modal {
+  background: var(--cream, #faf8f4);
+  border: 1px solid var(--border, #e8dfd0);
+  border-radius: 4px;
+  width: 100%;
+  max-width: 880px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  animation: bstSlideIn 0.38s cubic-bezier(0.34,1.4,0.64,1);
+  overflow: hidden;
+}
+@keyframes bstSlideIn {
+  from { transform: translateY(-28px) scale(0.96); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* ── Header ── */
+.bst-modal-header {
+  background: linear-gradient(135deg, #1a1409 0%, #2c1f0a 100%);
+  padding: 22px 30px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.bst-modal-header-left { display: flex; align-items: center; gap: 14px; }
+.bst-modal-gem-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(200,169,110,0.15);
+  border: 1px solid rgba(200,169,110,0.35);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold, #c8a96e); font-size: 1rem;
+  flex-shrink: 0;
+}
+.bst-modal-title {
+  font-family: var(--ff-serif, 'Cormorant Garamond', serif);
+  font-size: 1.45rem; font-weight: 300; color: #fff;
+  letter-spacing: 0.07em; margin: 0 0 2px;
+}
+.bst-modal-subtitle {
+  font-size: 0.68rem; color: rgba(255,255,255,0.45);
+  letter-spacing: 0.1em; margin: 0; text-transform: uppercase;
+}
+.bst-close {
+  background: transparent; border: none;
+  color: rgba(255,255,255,0.45); font-size: 1.05rem;
+  cursor: pointer; width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; transition: all 0.2s; flex-shrink: 0;
+}
+.bst-close:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+/* ── Divider ── */
+.bst-modal-divider {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 30px 0;
+  background: linear-gradient(135deg, #1a1409 0%, #2c1f0a 100%);
+  flex-shrink: 0;
+}
+.bst-modal-divider-line { flex: 1; height: 1px; background: rgba(200,169,110,0.2); }
+.bst-modal-divider-gem { color: var(--gold, #c8a96e); font-size: 0.5rem; }
+
+/* ── Body / Scrollable area ── */
+.bst-modal-body {
+  padding: 24px 28px 28px;
+  overflow-y: auto;
+  flex: 1;
+}
+.bst-modal-body::-webkit-scrollbar { width: 5px; }
+.bst-modal-body::-webkit-scrollbar-track { background: transparent; }
+.bst-modal-body::-webkit-scrollbar-thumb { background: var(--gold, #c8a96e); border-radius: 10px; opacity: 0.4; }
+
+/* ── Count line ── */
+.bst-count {
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-light, #999); margin-bottom: 20px;
+}
+.bst-count span { color: var(--gold-dark, #b8956a); font-weight: 600; }
+
+/* ── Grid ── */
+.bst-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 20px;
+}
+
+/* ── Product card ── */
+.bst-product-card {
+  background: #fff;
+  border: 1px solid var(--border, #e8dfd0);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+.bst-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(200,169,110,0.18);
+}
+.bst-product-img-wrap {
+  position: relative;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background: var(--cream, #faf8f4);
+}
+.bst-product-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.bst-product-card:hover .bst-product-img-wrap img { transform: scale(1.06); }
+
+/* Badge */
+.bst-badge {
+  position: absolute; top: 10px; left: 10px;
+  padding: 3px 9px;
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  border-radius: 2px;
+}
+.bst-badge-new { background: var(--dark, #1a1409); color: var(--gold, #c8a96e); }
+.bst-badge-sale { background: #c0392b; color: #fff; }
+
+/* Actions hover overlay */
+.bst-product-actions {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 10px;
+  display: flex; gap: 8px; justify-content: center;
+  background: linear-gradient(transparent, rgba(15,10,3,0.55));
+  transform: translateY(100%);
+  transition: transform 0.28s ease;
+}
+.bst-product-card:hover .bst-product-actions { transform: translateY(0); }
+.bst-product-actions button {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(250,248,244,0.92);
+  border: none; cursor: pointer;
+  color: var(--dark, #1a1409); font-size: 0.82rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+.bst-product-actions button:hover {
+  background: var(--gold, #c8a96e); color: #fff;
+}
+
+/* Info */
+.bst-product-info { padding: 12px 14px 14px; }
+.bst-product-cat {
+  font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold-dark, #b8956a); display: block; margin-bottom: 4px;
+}
+.bst-product-info h4 {
+  font-family: var(--ff-serif, 'Cormorant Garamond', serif);
+  font-size: 0.95rem; font-weight: 400;
+  color: var(--dark, #1a1409); margin: 0 0 6px;
+  line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.bst-product-stars { font-size: 0.72rem; color: var(--gold, #c8a96e); margin-bottom: 6px; }
+.bst-product-stars span { color: var(--text-light, #aaa); margin-left: 3px; }
+.bst-product-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.bst-price-new {
+  font-family: var(--ff-serif, 'Cormorant Garamond', serif);
+  font-size: 1.05rem; font-weight: 600; color: var(--dark, #1a1409);
+}
+.bst-price-old {
+  font-size: 0.78rem; color: var(--text-light, #bbb);
+  text-decoration: line-through;
+}
+
+/* ── Footer ── */
+.bst-modal-footer {
+  flex-shrink: 0;
+  padding: 16px 28px 22px;
+  border-top: 1px solid var(--border, #e8dfd0);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.bst-footer-note {
+  font-size: 0.68rem; letter-spacing: 0.08em;
+  color: var(--text-light, #aaa);
+}
+.bst-btn-view-all {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 26px;
+  background: linear-gradient(135deg, var(--gold-dark,#b8956a) 0%, var(--gold,#c8a96e) 50%, var(--gold-dark,#b8956a) 100%);
+  background-size: 200% 100%;
+  border: none; color: var(--dark, #1a1409);
+  font-family: var(--ff-sans, 'Montserrat', sans-serif);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px; cursor: pointer;
+  transition: all 0.3s ease;
+}
+.bst-btn-view-all:hover {
+  background-position: right center;
+  box-shadow: 0 6px 20px rgba(200,169,110,0.4);
+  transform: translateY(-1px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .bst-products-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .bst-modal-body { padding: 18px 16px 22px; }
+  .bst-modal-header { padding: 18px 20px 16px; }
+  .bst-modal-footer { padding: 14px 16px 18px; }
+  .bst-modal-divider { padding: 0 20px; }
+  .bst-modal-title { font-size: 1.2rem; }
+}
+</style>
+
+<!-- Popup Bộ sưu tập được tải tự động bởi scripts/script.js -->
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

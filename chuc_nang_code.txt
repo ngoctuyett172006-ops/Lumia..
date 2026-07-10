@@ -1,0 +1,102 @@
+========================================================================
+            TÊN CHỨC NĂNG & VỊ TRÍ SỐ DÒNG CODE TRÊN WEBSITE LUMIA
+========================================================================
+Sinh viên thực hiện: Nguyễn Thị Ngọc Tuyết
+Lớp: CD25TKDH
+Trường: Cao Đẳng Kỹ Thuật Công Nghệ BR-VT
+
+------------------------------------------------------------------------
+1. Dữ liệu sản phẩm toàn cục (Global Products Data)
+- Vị trí: scripts/script.js (Dòng 11 đến 31)
+- Mô tả: Mảng window.Lumia_PRODUCTS lưu trữ thông tin 16 sản phẩm chính.
+
+------------------------------------------------------------------------
+2. Tự động hiển thị sản phẩm bán chạy (Dynamic Best Sellers)
+- Vị trí: scripts/script.js (Dòng 33 đến 109 - Hàm initBestSellers())
+
+------------------------------------------------------------------------
+3. Menu Hamburger di động (Mobile Navigation)
+- Vị trí: scripts/script.js (Dòng 111 đến 157 - Hàm initMobileNav())
+
+------------------------------------------------------------------------
+4. Nút cuộn lên đầu trang mượt mà (Scroll to Top)
+- Vị trí: scripts/script.js (Dòng 159 đến 178 - Hàm initScrollTop())
+
+------------------------------------------------------------------------
+5. Bộ trình chiếu cảm nhận khách hàng (Testimonial Slider)
+- Vị trí: scripts/script.js (Dòng 180 đến 214 - Hàm initSlider())
+
+------------------------------------------------------------------------
+6. Kiểm tra hợp lệ biểu mẫu đặt hàng (Order Form Validation)
+- Vị trí: scripts/script.js (Dòng 216 đến 290 - Hàm initForm())
+
+------------------------------------------------------------------------
+7. Hiệu ứng trượt xuất hiện khi cuộn trang (Reveal on Scroll)
+- Vị trí: scripts/script.js (Dòng 292 đến 326 - Hàm initReveal())
+
+------------------------------------------------------------------------
+8. Hệ thống sản phẩm yêu thích (Wishlist System)
+- Vị trí: scripts/script.js (Dòng 328 đến 601 - Các hàm: loadWishlist, saveWishlist, openWishlist, closeWishlist, toggleWishlistProduct, updateWishlistUI, renderWishlist)
+
+------------------------------------------------------------------------
+9. Đánh dấu liên kết Menu khi cuộn trang (Active Nav Link)
+- Vị trí: scripts/script.js (Dòng 603 đến 626 - Hàm initActiveNav())
+
+------------------------------------------------------------------------
+10. Hệ thống ngăn kéo giỏ hàng (Cart Drawer System)
+- Vị trí: scripts/script.js (Dòng 628 đến 865 - Các hàm: loadCart, saveCart, openCart, closeCart, renderCart, window.LumiaCart)
+
+------------------------------------------------------------------------
+11. Hộp thông báo Toast nhanh (Toast Notification)
+- Vị trí: scripts/script.js (Dòng 868 đến 895 - Hàm showToast(msg))
+
+------------------------------------------------------------------------
+12. Ảnh Instagram phóng to (Instagram Lightbox)
+- Vị trí: scripts/script.js (Dòng 927 đến 956 - Hàm initInstaLightbox())
+
+------------------------------------------------------------------------
+13. Thanh tìm kiếm thả xuống (Search Dropdown)
+- Vị trí: scripts/script.js (Dòng 958 đến 1223 - Hàm initHeaderSearch())
+
+------------------------------------------------------------------------
+14. Hộp thoại Popup Bộ sưu tập (Global Collection Popup)
+- Vị trí: scripts/script.js (Dòng 1225 đến 1413 - Hàm initGlobalBstPopup())
+
+------------------------------------------------------------------------
+15. Bộ lọc, sắp xếp và phân trang cửa hàng (Store Filters & Pagination)
+- Vị trí: scripts/sanpham.js (Toàn bộ file)
+  * Hàm lọc: Dòng 160 đến 210 (Hàm getFilteredProducts())
+  * Hàm sắp xếp: Dòng 212 đến 235 (Hàm sortProducts())
+  * Hàm phân trang & render: Dòng 237 đến 313 (Hàm render() và renderPagination())
+
+------------------------------------------------------------------------
+16. Trợ lý Chatbot tư vấn khách hàng (Interactive Chatbot)
+- Vị trí: scripts/chatbot.js (Toàn bộ file)
+  * Kho câu hỏi FAQ: Dòng 9 đến 18
+  * Hàm xử lý hội thoại: Dòng 20 đến 111 (Hàm handleUserAction(), appendMessage())
+
+------------------------------------------------------------------------
+17. Liên kết thư viện Bootstrap & jQuery (Third-party Integration)
+- Vị trí: Ở đầu trang <head> và trước thẻ đóng </body> của tất cả các file HTML:
+  * index.html, bst.html, sanpham.html, dathang.html, dangky.html, chitiet.html, gioithieu.html
+
+------------------------------------------------------------------------
+18. Trang Đăng ký & Đăng nhập độc lập (Independent Auth Page)
+- Vị trí:
+  * Giao diện HTML: dangky.html (Dòng 153 đến 212 - Thẻ div.auth-page-container)
+  * CSS định dạng: styles/style.css (Dòng 2961 đến 3206)
+  * Xử lý JS: scripts/script.js (Dòng 1417 đến 1461 - Hàm switchTab, submitRegister, submitLogin)
+
+------------------------------------------------------------------------
+19. Trang Chi tiết sản phẩm động (Dynamic Product Detail Page)
+- Vị trí:
+  * Giao diện HTML: chitiet.html (Dòng 153 đến 289 - Thẻ main#productDetailMain)
+  * CSS định dạng: styles/style.css (Dòng 3208 đến 3794)
+  * Xử lý JS: scripts/script.js (Dòng 1463 đến 1864 - Khối if (window.location.pathname.includes('chitiet.html')))
+
+------------------------------------------------------------------------
+20. CSS trang Giới Thiệu (About Page Styles)
+- Vị trí:
+  * Giao diện HTML: gioithieu.html (Dòng 50 đến 202 - Bố cục giới thiệu)
+  * CSS định dạng: styles/style.css (Dòng 3796 đến 4071)
+========================================================================
